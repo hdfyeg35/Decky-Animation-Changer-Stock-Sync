@@ -1,0 +1,9 @@
+[Unit]
+Description=Sync BOOT animations from SDH-AnimationChanger to Steam overrides
+StartLimitIntervalSec=30s
+StartLimitBurst=50
+
+[Service]
+Type=oneshot
+# tiny delay + verbose run
+ExecStart=/bin/sh -lc 'sleep 0.2; %h/.local/bin/anim_boot_sync.sh --verbose'

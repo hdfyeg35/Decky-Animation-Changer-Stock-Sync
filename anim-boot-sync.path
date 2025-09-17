@@ -1,0 +1,12 @@
+[Unit]
+Description=Trigger BOOT sync when SDH-AnimationChanger config changes
+
+[Path]
+Unit=anim-boot-sync.service
+PathModified=%h/homebrew/settings/SDH-AnimationChanger/config.json
+PathChanged=%h/homebrew/settings/SDH-AnimationChanger/config.json
+TriggerLimitIntervalSec=3s
+TriggerLimitBurst=3
+
+[Install]
+WantedBy=default.target
